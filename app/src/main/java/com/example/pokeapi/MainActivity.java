@@ -96,7 +96,7 @@ public class MainActivity extends AppCompatActivity {
                 Log.i("Pokemon API", pkm_jo.getString("name"));
 
                 // Set the sprite
-                String spr_str = pkm_jo.getJSONObject("sprites").getString("front_default");
+                String spr_str = pkm_jo.getJSONObject("sprites").getJSONObject("other").getJSONObject("official-artwork").getString("front_default");
                 Bitmap pkm_bmp = BitmapFactory.decodeStream((new URL(spr_str)).openStream());
                 runOnUiThread(() -> {
                     pkm_iv.setImageBitmap(Bitmap.createScaledBitmap(pkm_bmp, 1000, 1000, false));
